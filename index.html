@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Daily Life Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <h1 class="logo">My Daily Life Dashboard</h1>
+        <div class="level-box">
+          <span id="level-label">Level 1</span>
+          <div class="xp-bar">
+            <div id="xp-fill"></div>
+          </div>
+          <span id="xp-text">0 / 100 XP</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button id="btn-theme" class="btn ghost">Dark Mode</button>
+        <button id="btn-settings" class="btn primary">Settings</button>
+      </div>
+    </header>
+
+    <!-- Top row: Today + stats -->
+    <section class="top-row">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="title-with-icon">
+            <span class="game-icon game-icon-target"><i class="fa-solid fa-bullseye"></i></span>
+            <span>Daily Quest</span>
+          </h2>
+          <span id="daily-quest-pill" class="pill pill-soft">Auto • In Progress</span>
+        </div>
+        <p class="card-subtitle" id="daily-quest-subtitle">Complete 3 important tasks.</p>
+        <div class="goal-bar">
+          <div id="goal-fill"></div>
+        </div>
+        <p class="goal-text">
+          <span id="goal-percent">0%</span> done
+          <span class="goal-sep">•</span>
+          <span id="goal-count">0/3</span>
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="title-with-icon">
+            <span class="game-icon game-icon-stats"><i class="fa-solid fa-chart-simple"></i></span>
+            <span>Player Stats</span>
+          </h2>
+        </div>
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-label">Quest Progress</span>
+            <span class="stat-value" id="stat-tasks">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Habit Streak</span>
+            <span class="stat-value" id="stat-streak">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Lore Notes</span>
+            <span class="stat-value" id="stat-notes">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Widgets grid -->
+    <main class="grid">
+
+      <!-- Todos -->
+      <section class="widget" id="widget-todos">
+        <div class="widget-header">
+          <h3 class="title-with-icon">
+            <span class="game-icon game-icon-quest"><i class="fa-solid fa-scroll"></i></span>
+            <span>Quest Log</span>
+          </h3>
+        </div>
+        <div class="todo-input-row">
+          <label class="sr-only" for="todo-input">Quest task</label>
+          <input id="todo-input" type="text" placeholder="Add a quest and press Enter" />
+          <label class="sr-only" for="todo-priority">Quest priority</label>
+          <select id="todo-priority">
+            <option value="medium">Med</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+        <div class="todo-meta-row">
+          <label class="sr-only" for="todo-due">Quest deadline</label>
+          <input id="todo-due" type="date" />
+          <label class="sr-only" for="todo-effort">Quest effort</label>
+          <select id="todo-effort">
+            <option value="1">Effort 1</option>
+            <option value="2">Effort 2</option>
+            <option value="3" selected>Effort 3</option>
+            <option value="4">Effort 4</option>
+            <option value="5">Effort 5</option>
+          </select>
+        </div>
+        <ul id="todo-list" class="todo-list"></ul>
+        <div class="widget-subsection">
+          <h4>Completed Archive</h4>
+          <ul id="todo-archive" class="todo-archive"></ul>
+        </div>
+      </section>
+
+      <!-- Quick notes -->
+      <section class="widget" id="widget-notes">
+        <div class="widget-header">
+          <h3 class="title-with-icon">
+            <span class="game-icon game-icon-journal"><i class="fa-solid fa-book-open"></i></span>
+            <span>Journal</span>
+          </h3>
+        </div>
+        <label class="sr-only" for="notes-area">Journal notes</label>
+        <textarea
+          id="notes-area"
+          class="notes-area"
+          placeholder="Write notes, ideas, or strategy here..."
+        ></textarea>
+      </section>
+
+      <!-- Habits -->
+      <section class="widget" id="widget-habits">
+        <div class="widget-header">
+          <h3 class="title-with-icon">
+            <span class="game-icon game-icon-habit"><i class="fa-solid fa-fire"></i></span>
+            <span>Habits &amp; Streaks</span>
+          </h3>
+        </div>
+        <div class="habit-meta-row">
+          <label class="sr-only" for="habit-frequency">Habit schedule</label>
+          <select id="habit-frequency">
+            <option value="daily">Daily</option>
+            <option value="mwf">Mon/Wed/Fri</option>
+            <option value="weekdays">Weekdays</option>
+            <option value="custom">Custom days</option>
+          </select>
+          <label class="sr-only" for="habit-custom-days">Custom days</label>
+          <input id="habit-custom-days" type="text" placeholder="e.g. mon,tue,sat" />
+        </div>
+        <ul id="habit-list" class="habit-list"></ul>
+        <div class="habit-add-row">
+          <label class="sr-only" for="habit-input">New habit name</label>
+          <input id="habit-input" type="text" placeholder="Add new habit and press Enter" />
+        </div>
+      </section>
+
+      <!-- Quick links -->
+      <section class="widget" id="widget-links">
+        <div class="widget-header">
+          <h3 class="title-with-icon">
+            <span class="game-icon game-icon-portals"><i class="fa-solid fa-gamepad"></i></span>
+            <span>Warp Portals</span>
+          </h3>
+        </div>
+        <div class="link-input-row">
+          <label class="sr-only" for="link-name">Portal name</label>
+          <input id="link-name" type="text" placeholder="Portal name" />
+          <label class="sr-only" for="link-url">Portal destination URL</label>
+          <input id="link-url" type="text" placeholder="Destination URL" />
+          <button id="link-add" class="btn small">Add</button>
+        </div>
+        <div id="link-list" class="link-list"></div>
+      </section>
+
+      <section class="widget" id="widget-queue">
+        <div class="widget-header">
+          <h3 class="title-with-icon">
+            <span class="game-icon game-icon-target"><i class="fa-solid fa-list-check"></i></span>
+            <span>Today Focus Queue</span>
+          </h3>
+        </div>
+        <p class="card-subtitle">Auto-ranked top 3 quests by urgency and impact.</p>
+        <ul id="focus-queue-list" class="focus-queue-list"></ul>
+      </section>
+
+      <section class="widget" id="widget-review">
+        <div class="widget-header">
+          <h3 class="title-with-icon">
+            <span class="game-icon game-icon-stats"><i class="fa-solid fa-chart-line"></i></span>
+            <span>Weekly Review</span>
+          </h3>
+        </div>
+        <div class="review-grid">
+          <div class="review-item"><span>Completion</span><strong id="review-completion">0%</strong></div>
+          <div class="review-item"><span>Best Day</span><strong id="review-best-day">-</strong></div>
+          <div class="review-item"><span>Risk Day</span><strong id="review-risk-day">-</strong></div>
+          <div class="review-item"><span>Active Streaks</span><strong id="review-active-streaks">0</strong></div>
+        </div>
+        <label class="sr-only" for="review-reflection">Weekly reflection</label>
+        <textarea id="review-reflection" class="notes-area review-reflection" placeholder="What worked this week? What will you improve next week?"></textarea>
+      </section>
+
+      <section class="widget" id="widget-goals">
+        <div class="widget-header">
+          <h3 class="title-with-icon">
+            <span class="game-icon game-icon-quest"><i class="fa-solid fa-sitemap"></i></span>
+            <span>Goal Hierarchy</span>
+          </h3>
+        </div>
+        <div class="goal-input-row">
+          <label class="sr-only" for="goal-area">Life area</label>
+          <input id="goal-area" type="text" placeholder="Life area" />
+          <label class="sr-only" for="goal-name">Goal</label>
+          <input id="goal-name" type="text" placeholder="Goal name" />
+          <label class="sr-only" for="goal-milestone">Milestone count</label>
+          <input id="goal-milestone" type="number" min="1" value="3" />
+          <button id="goal-add" class="btn small">Add</button>
+        </div>
+        <ul id="goal-list" class="goal-list"></ul>
+      </section>
+
+      <section class="widget" id="widget-focus">
+        <div class="widget-header">
+          <h3 class="title-with-icon">
+            <span class="game-icon game-icon-portals"><i class="fa-solid fa-hourglass-half"></i></span>
+            <span>Focus Mode</span>
+          </h3>
+        </div>
+        <div class="focus-timer" id="focus-timer">25:00</div>
+        <div class="focus-actions">
+          <button id="focus-start" class="btn small">Start</button>
+          <button id="focus-pause" class="btn small ghost">Pause</button>
+          <button id="focus-reset" class="btn small ghost">Reset</button>
+        </div>
+        <div class="focus-blockers">
+          <label class="sr-only" for="blocker-input">Distraction blocker</label>
+          <input id="blocker-input" type="text" placeholder="Add blocker and press Enter" />
+          <ul id="blocker-list" class="blocker-list"></ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Settings modal -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-body">
+      <div class="modal-header">
+        <h2 class="title-with-icon">
+          <span class="game-icon game-icon-settings"><i class="fa-solid fa-gears"></i></span>
+          <span>Settings</span>
+        </h2>
+        <button id="settings-close" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-content">
+        <div class="settings-group">
+          <h3>General</h3>
+          <label class="checkbox-row">
+            <input type="checkbox" id="setting-focus-input" checked />
+            <span>Focus the quest input on load</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="setting-compact" />
+            <span>Compact layout</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="setting-strict-streak" />
+            <span>Strict daily streak mode</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="setting-notifications" />
+            <span>Deadline reminders (browser notifications)</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="setting-auto-freeze" checked />
+            <span>Auto-use streak freeze when you miss a day</span>
+          </label>
+        </div>
+        <div class="settings-group">
+          <h3>Data</h3>
+          <button id="btn-export" class="btn ghost">Export JSON</button>
+          <button id="btn-cloud-save" class="btn ghost">Save Cloud Snapshot*</button>
+          <button id="btn-cloud-restore" class="btn ghost">Restore Cloud Snapshot*</button>
+          <button id="btn-reset" class="btn danger">Reset everything</button>
+          <p class="settings-note">* Uses local snapshot placeholder until Firebase/Supabase is connected.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level up overlay -->
+  <div id="level-overlay" class="level-overlay">
+    <div class="level-overlay-inner">
+      <div class="level-overlay-title">CONGRATULATIONS</div>
+      <div class="level-overlay-main">You leveled up!</div>
+      <div id="overlay-level" class="level-overlay-level">Level 2</div>
+      <div id="overlay-sub" class="level-overlay-sub"></div>
+    </div>
+  </div>
+  <div id="level-particles" class="level-particles"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
