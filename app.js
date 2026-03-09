@@ -1,5 +1,3 @@
-const { jsx, jsxs } = require("react/jsx-runtime");
-
 const STORAGE_KEY = "my_life_dashboard_v2";
 const SCHEMA_VERSION = 2;
 const DAILY_QUEST_TARGET = 3;
